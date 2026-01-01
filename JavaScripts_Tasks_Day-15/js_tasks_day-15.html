@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks Day-15</title>
+    <link rel="stylesheet" href="CSS/js_tasks_d-15.css">
+</head>
+
+<body>
+    <!-- task-1 -->
+    <h4>1.Create a web page with a heading, paragraph, and an image.</h4>
+    <script>
+        const header1 = document.createElement("h1");
+        header1.textContent = "PureTouch Services";
+        header1.className = "header1";
+
+        const title1 = document.createElement("p");
+        title1.textContent = "PureTouch Services offers professional home and office cleaning services.";
+        title1.className = "title1";
+
+        const image1 = document.createElement("img");
+        image1.src = "images/hero-img";
+        image1.alt = "PureTouch Services Image";
+        image1.className = "image1";
+
+        document.body.appendChild(header1);
+        document.body.appendChild(title1);
+        document.body.appendChild(image1);
+    </script>
+
+    <hr>
+
+
+    <!-- task-2 -->
+    <h4>2.Create a form with name and email fields and a submit button.</h4>
+    <form id="form2">
+        <label for="name2">Name:</label><br>
+        <input type="text" id="name2" placeholder="Enter your name"><br><br>
+
+        <label for="email2">Email:</label><br>
+        <input type="email" id="email2" placeholder="Enter your email"><br><br>
+
+        <button id="btn2" onclick="submitForm2()">Submit</button>
+    </form>
+
+    <p id="result2"></p>
+
+    <script>
+        function submitForm2() {
+            event.preventDefault();
+
+            let name = document.getElementById("name2").value;
+            let email = document.getElementById("email2").value;
+
+            document.getElementById("result2").innerText =
+                "Name: " + name + ", Email: " + email;
+        }
+    </script>
+
+
+    <hr>
+
+
+    <!-- task-3 -->
+    <h4> 3.Write JavaScript to show an alert when a button is clicked.</h4>
+
+    <h2>Click the Button</h2>
+    <button id="alertButton">Click Me</button>
+
+    <script>
+        // Select the button by its ID
+        const button3 = document.getElementById('alertButton');
+
+        // Add click event listener
+        button3.addEventListener('click', function () {
+            alert('Button was clicked!');
+        });
+    </script>
+
+    <hr>
+
+
+    <!-- task-4 -->
+    <h4> 4.Change the text of a paragraph using JavaScript.</h4>
+
+
+    <p id="myParagraph">This is the original text of the paragraph.</p>
+    <button id="changeTextBtn">Change Text</button>
+
+    <script>
+        // Select the paragraph and button
+        const paragraph4 = document.getElementById('myParagraph');
+        const button4 = document.getElementById('changeTextBtn');
+
+        // Add click event to change text
+        button4.addEventListener('click', function () {
+            paragraph4.textContent = "The text has been changed using JavaScript!";
+        });
+    </script>
+
+    <hr>
+
+
+    <!-- task-5 -->
+    <h4>5.Apply different text colors using a CSS class.</h4>
+
+
+    <p id="text5">This text color will change</p>
+
+    <button onclick="redText5()">Red</button>
+    <button onclick="blueText5()">Blue</button>
+    <button onclick="greenText5()">Green</button>
+
+    <script>
+        function redText5() {
+            document.getElementById("text5").style.color = "red";
+        }
+
+        function blueText5() {
+            document.getElementById("text5").style.color = "blue";
+        }
+
+        function greenText5() {
+            document.getElementById("text5").style.color = "green";
+        }
+    </script>
+    <hr>
+    <!-- task-6 -->
+    <h4>6.Create a button that changes the background color of the page.</h4>
+    <button id="btn6" onclick="changeBg6()">Change Background Color</button>
+
+    <script>
+        function changeBg6() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+    </script>
+
+
+
+
+    <hr>
+    <!-- task- 7-->
+    <h4>7.Create a simple login form using HTML and CSS.</h4>
+    <div class="login-box7">
+        <h2>Login</h2>
+
+        <input type="text" id="name7" placeholder="Username">
+        <input type="password" id="password7" placeholder="Password">
+
+        <button onclick="login7()">Login</button>
+
+        <p id="result7"></p>
+    </div>
+
+    <script>
+        function login7() {
+            let name7 = document.getElementById("name7").value;
+            let password7 = document.getElementById("password7").value;
+            let result7 = document.getElementById("result7");
+
+            if (name7 === "" || password7 === "") {
+                result7.style.color = "red";
+                result7.innerText = "Please fill all fields";
+            } else {
+                result7.style.color = "green";
+                result7.innerText = "Login Successful!";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task- 8-->
+    <h4>8.Show the current date on the webpage using JavaScript.</h4>
+    <p id="date8"></p>
+
+    <script>
+        let today8 = new Date();
+        document.getElementById("date8").innerText =
+            "Current Date: " + today8.toDateString();
+    </script>
+
+
+
+    <hr>
+    <!-- task-9 -->
+    <h4>9.Hide and show a paragraph using a button.</h4>
+    <div class="container9">
+        <h2>Show / Hide Paragraph</h2>
+
+        <p id="para9">
+            This is a paragraph that can be shown or hidden using the button below.
+        </p>
+
+        <button onclick="toggle9()">Hide</button>
+    </div>
+
+    <script>
+        function toggle9() {
+            let para9 = document.getElementById("para9");
+            let btn9 = event.target;
+
+            if (para9.style.display === "none") {
+                para9.style.display = "block";
+                btn9.innerText = "Hide";
+            } else {
+                para9.style.display = "none";
+                btn9.innerText = "Show";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-10 -->
+    <h4>10.Create a table and apply basic CSS styling.</h4>
+    <div id="tableContainer10"></div>
+
+    <script>
+        // Create table
+        let table10 = document.createElement("table");
+        table10.style.width = "60%";
+        table10.style.borderCollapse = "collapse";
+
+        // Create header row
+        let header10 = table10.insertRow();
+        let headers = ["Name", "Age", "City"];
+        headers.forEach(text => {
+            let th = document.createElement("th");
+            th.innerText = text;
+            th.style.border = "1px solid black";
+            th.style.padding = "10px";
+            th.style.backgroundColor = "lightgray";
+            header10.appendChild(th);
+        });
+
+        // Sample data
+        let data10 = [
+            ["John", 25, "Chennai"],
+            ["Asha", 22, "Madurai"]
+        ];
+
+        // Add data rows
+        data10.forEach(rowData => {
+            let row = table10.insertRow();
+            rowData.forEach(cellData => {
+                let cell = row.insertCell();
+                cell.innerText = cellData;
+                cell.style.border = "1px solid black";
+                cell.style.padding = "10px";
+                cell.style.textAlign = "center";
+            });
+        });
+
+        // Append table to container
+        document.getElementById("tableContainer10").appendChild(table10);
+    </script>
+
+
+
+    <hr>
+    <!-- task-11 -->
+    <h4>11.Validate an input field to check if it is empty using JavaScript.</h4>
+    <div class="container11">
+        <h2>Input Validation</h2>
+
+        <input type="text" id="input11" placeholder="Enter something">
+        <button onclick="validate11()">Check</button>
+
+        <p id="message11"></p>
+    </div>
+
+    <script>
+        function validate11() {
+            let input11 = document.getElementById("input11").value;
+            let message11 = document.getElementById("message11");
+
+            if (input11 === "") {
+                message11.style.color = "red";
+                message11.innerText = "Input field cannot be empty!";
+            } else {
+                message11.style.color = "green";
+                message11.innerText = "Input is valid ✅";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-12 -->
+    <h4>12.Change an image when a button is clicked.</h4>
+    <img id="img12" src="https://via.placeholder.com/150" alt="Image" width="150"><br><br>
+
+    <button id="btn12" onclick="changeImage12()">Change Image</button>
+
+    <script>
+        function changeImage12() {
+            document.getElementById("img12").src = "https://via.placeholder.com/150/ff0000";
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-13 -->
+    <h4>13.Display the value entered in an input box on the screen.</h4>
+    <div class="container13">
+        <h2>Display Input Value</h2>
+
+        <input type="text" id="input13" placeholder="Type something">
+        <button onclick="showValue13()">Display</button>
+
+        <p id="output13"></p>
+    </div>
+
+    <script>
+        function showValue13() {
+            let input13 = document.getElementById("input13").value;
+            let output13 = document.getElementById("output13");
+
+            output13.innerText = "You entered: " + input13;
+        }
+    </script>
+
+
+
+
+    <hr>
+    <!-- task-14-->
+    <h4>14.Disable a button after it is clicked.</h4>
+    <button id="btn14" onclick="disableBtn14()">Click Me</button>
+
+    <script>
+        function disableBtn14() {
+            document.getElementById("btn14").disabled = true;
+            document.getElementById("btn14").innerText = "Disabled";
+        }
+    </script>
+
+
+
+
+    <hr>
+    <!-- task-15 -->
+    <h4>15.Create a dropdown and display the selected value.</h4>
+    <div class="container15">
+        <h2>Select an Option</h2>
+
+        <select id="select15" onchange="showSelect15()">
+            <option value="">-- Select --</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+        </select>
+
+        <p id="output15"></p>
+    </div>
+
+    <script>
+        function showSelect15() {
+            let select15 = document.getElementById("select15").value;
+            let output15 = document.getElementById("output15");
+
+            if (select15 === "") {
+                output15.innerText = "";
+            } else {
+                output15.innerText = "You selected: " + select15;
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-16 -->
+    <h4>16.Add hover effect to a button using CSS.</h4>
+    <button id="btn16">Hover Me</button>
+
+    <script>
+        const btn16 = document.getElementById("btn16");
+
+        // Set initial styles
+        btn16.style.padding = "10px 20px";
+        btn16.style.backgroundColor = "lightblue";
+        btn16.style.border = "none";
+        btn16.style.cursor = "pointer";
+        btn16.style.transition = "0.3s";
+
+        // Add hover effect using JS
+        btn16.addEventListener("mouseover", function () {
+            btn16.style.backgroundColor = "blue";
+            btn16.style.color = "white";
+        });
+
+        btn16.addEventListener("mouseout", function () {
+            btn16.style.backgroundColor = "lightblue";
+            btn16.style.color = "black";
+        });
+    </script>
+
+
+    <hr>
+    <!-- task-17 -->
+    <h4>17.Create a counter with increment and decrement buttons</h4>
+    <div class="container17">
+        <h2>Counter</h2>
+
+        <div class="counter-value17" id="count17">0</div>
+
+        <button onclick="decrement17()">-</button>
+        <button onclick="increment17()">+</button>
+    </div>
+
+    <script>
+        let countValue17 = 0;
+
+        function increment17() {
+            countValue17++;
+            document.getElementById("count17").innerText = countValue17;
+        }
+
+        function decrement17() {
+            countValue17--;
+            document.getElementById("count17").innerText = countValue17;
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-18 -->
+    <h4>18.Change font size of text using JavaScript.</h4>
+    <p id="text18">This text will change size when you click the button.</p>
+    <button id="btn18" onclick="changeFontSize18()">Increase Font Size</button>
+
+    <script>
+        function changeFontSize18() {
+            const text = document.getElementById("text18");
+            let currentSize = window.getComputedStyle(text).fontSize;
+            let newSize = parseInt(currentSize) + 4; // increase by 4px
+            text.style.fontSize = newSize + "px";
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-19 -->
+    <h4>19.Create a checkbox and show a message when it is checked.</h4>
+    <div class="container19">
+        <h2>Checkbox Example</h2>
+
+        <label>
+            <input type="checkbox" id="check19" onchange="checkMessage19()">
+            I agree to the terms
+        </label>
+
+        <p id="message19"></p>
+    </div>
+
+    <script>
+        function checkMessage19() {
+            let check19 = document.getElementById("check19");
+            let message19 = document.getElementById("message19");
+
+            if (check19.checked) {
+                message19.style.color = "green";
+                message19.innerText = "Checkbox is checked ✔";
+            } else {
+                message19.innerText = "";
+            }
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-20 -->
+    <h4>20.Create a password field with show and hide functionality</h4>
+    <input type="password" id="password20" placeholder="Enter password">
+    <button id="btn20" onclick="togglePassword20()">Show</button>
+
+    <script>
+        function togglePassword20() {
+            const passField = document.getElementById("password20");
+            const btn = document.getElementById("btn20");
+
+            if (passField.type === "password") {
+                passField.type = "text";
+                btn.innerText = "Hide";
+            } else {
+                passField.type = "password";
+                btn.innerText = "Show";
+            }
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-21 -->
+    <h4>
+        <nav class="navbar21">
+            <div class="logo21">MySite</div>
+
+            <ul class="nav-links21" id="navLinks21">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn21" onclick="toggleMenu21()">☰</button>
+        </nav>
+
+        <script>
+            function toggleMenu21() {
+                let nav21 = document.getElementById("navLinks21");
+                nav21.classList.toggle("show21");
+            }
+        </script>
+    </h4>
+
+
+    <hr>
+    <!-- task-22 -->
+    <h4>22.Print a message in the browser console using JavaScript.</h4>
+    <button id="btn22" onclick="printMessage22()">Print Message</button>
+
+    <script>
+        function printMessage22() {
+            console.log("Hello! This is Task-22 message in the console.");
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-23 -->
+    <h4>23.Prevent a form from submitting and reloading the page.</h4>
+    <div class="container23">
+        <h2>Form Submission Prevention</h2>
+
+        <form id="form23">
+            <input type="text" id="input23" placeholder="Enter something">
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="message23"></p>
+    </div>
+
+    <script>
+        document.getElementById("form23").addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevent form from reloading the page
+            let input23 = document.getElementById("input23").value;
+            let message23 = document.getElementById("message23");
+
+            if (input23 === "") {
+                message23.style.color = "red";
+                message23.innerText = "Please enter something!";
+            } else {
+                message23.style.color = "green";
+                message23.innerText = "Form submitted successfully! You entered: " + input23;
+            }
+        });
+    </script>
+
+
+
+    <hr>
+    <!-- task-24-->
+    <h4>24.Create a textarea and display the number of characters typed.</h4>
+    <textarea id="textarea24" rows="5" cols="40" placeholder="Type something..."></textarea>
+    <p>Characters typed: <span id="count24">0</span></p>
+
+    <script>
+        const textarea24 = document.getElementById("textarea24");
+        const count24 = document.getElementById("count24");
+
+        textarea24.addEventListener("input", function () {
+            count24.innerText = textarea24.value.length;
+        });
+    </script>
+
+
+
+
+    <hr>
+    <!-- task-25 -->
+    <h4>25.Add an external JavaScript file to an HTML page.</h4>
+    <div class="container25">
+        <h2>External JS Example</h2>
+
+        <button onclick="greet25()">Click Me</button>
+
+        <p id="message25"></p>
+    </div>
+
+    <!-- Link external JavaScript file -->
+    <script src="script25.js"></script>
+
+
+
+    <hr>
+    <!-- task-26 -->
+    <h4>26.Validate a form and display error messages below input fields.</h4>
+    <form id="form26" onsubmit="return validateForm26()">
+        <label for="name26">Name:</label><br>
+        <input type="text" id="name26" placeholder="Enter your name"><br>
+        <small id="nameError26" style="color:red;"></small><br>
+
+        <label for="email26">Email:</label><br>
+        <input type="email" id="email26" placeholder="Enter your email"><br>
+        <small id="emailError26" style="color:red;"></small><br><br>
+
+        <button id="btn26" type="submit">Submit</button>
+    </form>
+
+    <script>
+        function validateForm26() {
+            let valid = true;
+
+            const nameField = document.getElementById("name26");
+            const emailField = document.getElementById("email26");
+            const nameError = document.getElementById("nameError26");
+            const emailError = document.getElementById("emailError26");
+
+            // Clear previous errors
+            nameError.innerText = "";
+            emailError.innerText = "";
+
+            // Validate name
+            if (nameField.value.trim() === "") {
+                nameError.innerText = "Name is required.";
+                valid = false;
+            }
+
+            // Validate email
+            if (emailField.value.trim() === "") {
+                emailError.innerText = "Email is required.";
+                valid = false;
+            } else if (!/^\S+@\S+\.\S+$/.test(emailField.value)) {
+                emailError.innerText = "Please enter a valid email.";
+                valid = false;
+            }
+
+            return valid; // Prevent form submission if invalid
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-27 -->
+    <h4>27.Create a responsive layout using Flexbox.</h4>
+    <div class="flex-container27">
+        <div class="box27" onclick="highlight27(this)">Box 1</div>
+        <div class="box27" onclick="highlight27(this)">Box 2</div>
+        <div class="box27" onclick="highlight27(this)">Box 3</div>
+        <div class="box27" onclick="highlight27(this)">Box 4</div>
+    </div>
+
+    <script>
+        function highlight27(element) {
+            // Remove highlight from all boxes
+            let boxes = document.getElementsByClassName("box27");
+            for (let i = 0; i < boxes.length; i++) {
+                boxes[i].style.backgroundColor = "#6c757d";
+            }
+
+            // Highlight clicked box
+            element.style.backgroundColor = "#007bff";
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-28 -->
+    <h4>28.Add and remove items from a list using JavaScript.</h4>
+    <input type="text" id="input28" placeholder="Enter item">
+    <button id="btnAdd28" onclick="addItem28()">Add Item</button>
+
+    <ul id="list28"></ul>
+
+    <script>
+        function addItem28() {
+            const input = document.getElementById("input28");
+            const value = input.value.trim();
+            if (value === "") return;
+
+            const li = document.createElement("li");
+            li.innerText = value;
+
+            // Create remove button
+            const removeBtn = document.createElement("button");
+            removeBtn.innerText = "Remove";
+            removeBtn.style.marginLeft = "10px";
+            removeBtn.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(removeBtn);
+            document.getElementById("list28").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-29 -->
+    <h4>29.Open and close a popup using JavaScript.</h4>
+    <div class="container29">
+        <h2>Popup Example</h2>
+        <button onclick="openPopup29()">Open Popup</button>
+    </div>
+
+    <!-- Popup -->
+    <div id="popup29" class="popup29">
+        <div class="popup-content29">
+            <span class="close29" onclick="closePopup29()">&times;</span>
+            <h3>Popup Title</h3>
+            <p>This is a simple popup message!</p>
+        </div>
+    </div>
+
+    <script>
+        function openPopup29() {
+            document.getElementById("popup29").style.display = "block";
+        }
+
+        function closePopup29() {
+            document.getElementById("popup29").style.display = "none";
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-30 -->
+    <h4>30.Create an image slider using JavaScript.</h4>
+    <div>
+        <img id="slider30" src="https://via.placeholder.com/300x150?text=Image1" width="300" height="150"
+            alt="Slider Image"><br><br>
+        <button id="btnPrev30" onclick="prevImage30()">Previous</button>
+        <button id="btnNext30" onclick="nextImage30()">Next</button>
+    </div>
+
+    <script>
+        const images30 = [
+            "https://via.placeholder.com/300x150?text=Image1",
+            "https://via.placeholder.com/300x150?text=Image2",
+            "https://via.placeholder.com/300x150?text=Image3"
+        ];
+
+        let currentIndex30 = 0;
+
+        const slider30 = document.getElementById("slider30");
+
+        function showImage30(index) {
+            slider30.src = images30[index];
+        }
+
+        function nextImage30() {
+            currentIndex30 = (currentIndex30 + 1) % images30.length;
+            showImage30(currentIndex30);
+        }
+
+        function prevImage30() {
+            currentIndex30 = (currentIndex30 - 1 + images30.length) % images30.length;
+            showImage30(currentIndex30);
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-31 -->
+    <h4>31.Filter a list of items based on user input.</h4>
+    <div class="container31">
+        <h2>Filter List</h2>
+
+        <input type="text" id="search31" placeholder="Type to search" onkeyup="filterList31()">
+
+        <ul id="list31">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Orange</li>
+            <li>Mango</li>
+            <li>Grapes</li>
+            <li>Strawberry</li>
+        </ul>
+    </div>
+
+    <script>
+        function filterList31() {
+            let input31 = document.getElementById("search31").value.toLowerCase();
+            let list31 = document.getElementById("list31");
+            let items31 = list31.getElementsByTagName("li");
+
+            for (let i = 0; i < items31.length; i++) {
+                let text = items31[i].innerText.toLowerCase();
+                if (text.includes(input31)) {
+                    items31[i].style.display = "";
+                } else {
+                    items31[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-32 -->
+    <h4>32.Store and retrieve data using localStorage.</h4>
+    <input type="text" id="input32" placeholder="Enter some text">
+    <button id="btnSave32" onclick="saveData32()">Save</button>
+    <button id="btnLoad32" onclick="loadData32()">Load</button>
+
+    <p>Saved Data: <span id="output32"></span></p>
+
+    <script>
+        function saveData32() {
+            const value = document.getElementById("input32").value;
+            if (value.trim() !== "") {
+                localStorage.setItem("task32Data", value);
+                alert("Data saved!");
+                document.getElementById("input32").value = "";
+            }
+        }
+
+        function loadData32() {
+            const saved = localStorage.getItem("task32Data");
+            document.getElementById("output32").innerText = saved ? saved : "No data found.";
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-33 -->
+    <h4>33.Create a dark and light theme toggle</h4>
+    <div class="container33">
+        <h2>Dark / Light Theme Toggle</h2>
+
+        <button onclick="toggleTheme33()">Toggle Theme</button>
+    </div>
+
+    <script>
+        function toggleTheme33() {
+            let body = document.body;
+            body.classList.toggle("dark33");
+
+            let btn = document.querySelector(".container33 button");
+            if (body.classList.contains("dark33")) {
+                btn.innerText = "Switch to Light Theme";
+            } else {
+                btn.innerText = "Switch to Dark Theme";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task- 34-->
+    <h4>34.Display data from a JSON file on a webpage.</h4>
+    <div id="output34"></div>
+
+    <script>
+        fetch('data34.json')
+            .then(response => response.json())
+            .then(data => {
+                const output = document.getElementById("output34");
+                data.forEach(item => {
+                    const p = document.createElement("p");
+                    p.innerText = `Name: ${item.name}, Age: ${item.age}`;
+                    output.appendChild(p);
+                });
+            })
+            .catch(error => {
+                console.error("Error loading JSON:", error);
+                document.getElementById("output34").innerText = "Failed to load data.";
+            });
+    </script>
+
+
+
+    <hr>
+    <!-- task-35 -->
+    <h4>35.Count how many times a button is clicked.</h4>
+    <div class="container35">
+        <h2>Button Click Counter</h2>
+
+        <button onclick="countClicks35()">Click Me</button>
+        <p id="count35">Button clicked 0 times</p>
+    </div>
+
+    <script>
+        let clickCount35 = 0;
+
+        function countClicks35() {
+            clickCount35++;
+            document.getElementById("count35").innerText = "Button clicked " + clickCount35 + " times";
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-36 -->
+    <h4>36.Create a sticky header using CSS.</h4>
+    <div id="header36">This is a Sticky Header</div>
+    <div style="height:1500px; padding-top:20px;">
+        Scroll down to see the sticky effect.
+    </div>
+
+    <script>
+        const header36 = document.getElementById("header36");
+
+        // Apply styles using JS
+        header36.style.position = "sticky";
+        header36.style.top = "0";
+        header36.style.backgroundColor = "lightblue";
+        header36.style.padding = "15px";
+        header36.style.fontSize = "20px";
+        header36.style.textAlign = "center";
+        header36.style.zIndex = "1000";
+    </script>
+
+
+    <hr>
+    <!-- task-37 -->
+    <h4>37.Check password length and display a warning message.</h4>
+    <div class="container37">
+        <h2>Password Length Check</h2>
+
+        <input type="password" id="password37" placeholder="Enter password">
+        <button onclick="checkPassword37()">Submit</button>
+
+        <p id="message37"></p>
+    </div>
+
+    <script>
+        function checkPassword37() {
+            let password37 = document.getElementById("password37").value;
+            let message37 = document.getElementById("message37");
+
+            if (password37.length < 8) {
+                message37.style.color = "red";
+                message37.innerText = "Warning: Password must be at least 8 characters!";
+            } else {
+                message37.style.color = "green";
+                message37.innerText = "Password length is sufficient ✅";
+            }
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-38 -->
+    <h4>38.Create a countdown timer using JavaScript.</h4>
+    <p id="timer38">10</p>
+    <button id="btnStart38" onclick="startTimer38()">Start Countdown</button>
+
+    <script>
+        let countdown38;
+
+        function startTimer38() {
+            let time = 10; // starting time in seconds
+            const timerDisplay = document.getElementById("timer38");
+
+            // Clear any existing interval
+            clearInterval(countdown38);
+
+            timerDisplay.innerText = time;
+
+            countdown38 = setInterval(() => {
+                time--;
+                timerDisplay.innerText = time;
+                if (time <= 0) {
+                    clearInterval(countdown38);
+                    timerDisplay.innerText = "Time's up!";
+                }
+            }, 1000);
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-39 -->
+    <h4>39.Calculate BMI using height and weight inputs.</h4>
+    <div class="container39">
+        <h2>BMI Calculator</h2>
+
+        <input type="number" id="height39" placeholder="Height in meters (e.g., 1.75)">
+        <input type="number" id="weight39" placeholder="Weight in kg (e.g., 70)">
+        <button onclick="calculateBMI39()">Calculate BMI</button>
+
+        <p id="result39"></p>
+    </div>
+
+    <script>
+        function calculateBMI39() {
+            let height39 = parseFloat(document.getElementById("height39").value);
+            let weight39 = parseFloat(document.getElementById("weight39").value);
+            let result39 = document.getElementById("result39");
+
+            if (!height39 || !weight39) {
+                result39.style.color = "red";
+                result39.innerText = "Please enter both height and weight!";
+                return;
+            }
+
+            let bmi39 = weight39 / (height39 * height39);
+            bmi39 = bmi39.toFixed(2);
+
+            let category39 = "";
+            if (bmi39 < 18.5) category39 = "Underweight";
+            else if (bmi39 < 24.9) category39 = "Normal weight";
+            else if (bmi39 < 29.9) category39 = "Overweight";
+            else category39 = "Obese";
+
+            result39.style.color = "green";
+            result39.innerText = `Your BMI is ${bmi39} (${category39})`;
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-40 -->
+    <h4>40.Switch content using tabs.</h4>
+    <div>
+        <button class="tab40" onclick="openTab40('tab1')">Tab 1</button>
+        <button class="tab40" onclick="openTab40('tab2')">Tab 2</button>
+        <button class="tab40" onclick="openTab40('tab3')">Tab 3</button>
+    </div>
+
+    <div id="content40-tab1" style="display:block; padding:10px; border:1px solid black;">
+        Content for Tab 1
+    </div>
+    <div id="content40-tab2" style="display:none; padding:10px; border:1px solid black;">
+        Content for Tab 2
+    </div>
+    <div id="content40-tab3" style="display:none; padding:10px; border:1px solid black;">
+        Content for Tab 3
+    </div>
+
+    <script>
+        function openTab40(tabId) {
+            const contents = ["content40-tab1", "content40-tab2", "content40-tab3"];
+            contents.forEach(id => {
+                document.getElementById(id).style.display = (id === "content40-" + tabId) ? "block" : "none";
+            });
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-41 -->
+    <h4>41.Create an accordion using HTML, CSS, and JavaScript.</h4>
+    <div class="container41">
+        <h2>Accordion Example</h2>
+
+        <button class="accordion41" onclick="toggleAccordion41(this)">Section 1</button>
+        <div class="panel41">
+            <p>This is the content of Section 1.</p>
+        </div>
+
+        <button class="accordion41" onclick="toggleAccordion41(this)">Section 2</button>
+        <div class="panel41">
+            <p>This is the content of Section 2.</p>
+        </div>
+
+        <button class="accordion41" onclick="toggleAccordion41(this)">Section 3</button>
+        <div class="panel41">
+            <p>This is the content of Section 3.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion41(button) {
+            button.classList.toggle("active41");
+            let panel = button.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-42 -->
+    <h4>42.Create a simple login system using localStorage.</h4>
+    <h2>Simple Login (Task-42)</h2>
+
+    <input type="text" id="username42" placeholder="Username"><br><br>
+    <input type="password" id="password42" placeholder="Password"><br><br>
+    <button id="btnLogin42" onclick="login42()">Login</button>
+
+    <p id="message42" style="color:red;"></p>
+
+    <script>
+        // Pre-set user credentials in localStorage (for demo)
+        localStorage.setItem("user42", JSON.stringify({ username: "admin", password: "1234" }));
+
+        function login42() {
+            const username = document.getElementById("username42").value;
+            const password = document.getElementById("password42").value;
+            const message = document.getElementById("message42");
+
+            const storedUser = JSON.parse(localStorage.getItem("user42"));
+
+            if (username === storedUser.username && password === storedUser.password) {
+                message.style.color = "green";
+                message.innerText = "Login successful!";
+            } else {
+                message.style.color = "red";
+                message.innerText = "Invalid username or password.";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-43 -->
+    <h4>43.Show a “scroll to top” button when the page is scrolled.</h4>
+    <div class="container43">
+        <h2>Scroll Down to See the Button</h2>
+        <p>Scroll down this page to see the "Scroll to Top" button appear.</p>
+        <div style="height: 1200px;"></div> <!-- Extra space to enable scrolling -->
+    </div>
+
+    <button onclick="scrollToTop43()" id="topBtn43">↑ Top</button>
+
+    <script>
+        // Show the button when user scrolls down
+        window.onscroll = function () { scrollFunction43() };
+
+        function scrollFunction43() {
+            let topBtn = document.getElementById("topBtn43");
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        }
+
+        // Scroll to top when button is clicked
+        function scrollToTop43() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task- 44-->
+    <h4>44.Validate email format using JavaScript.</h4>
+    <input type="text" id="email44" placeholder="Enter your email">
+    <button id="btn44" onclick="validateEmail44()">Validate Email</button>
+    <p id="message44"></p>
+
+    <script>
+        function validateEmail44() {
+            const email = document.getElementById("email44").value;
+            const message = document.getElementById("message44");
+
+            const emailPattern = /^\S+@\S+\.\S+$/;
+
+            if (emailPattern.test(email)) {
+                message.style.color = "green";
+                message.innerText = "Valid Email!";
+            } else {
+                message.style.color = "red";
+                message.innerText = "Invalid Email!";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-45 -->
+    <h4>45.Preview an image before uploading it.</h4>
+    <div class="container45">
+        <h2>Image Preview</h2>
+
+        <input type="file" id="imageInput45" accept="image/*" onchange="previewImage45()">
+        <div class="preview-container45">
+            <img id="preview45" src="" alt="Image Preview" style="display: none;">
+        </div>
+    </div>
+
+    <script>
+        function previewImage45() {
+            let fileInput = document.getElementById("imageInput45");
+            let preview = document.getElementById("preview45");
+
+            if (fileInput.files && fileInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+    </script>
+
+
+
+    <hr>
+    <!-- task-46 -->
+    <h4>46.Create a number guessing game using JavaScript.</h4>
+    <h3>Number Guessing Game (1-10)</h3>
+
+    <input type="number" id="input46" placeholder="Enter a number 1-10">
+    <button id="btnGuess46" onclick="guessNumber46()">Guess</button>
+    <p id="message46"></p>
+
+    <script>
+        // Generate a random number between 1 and 10
+        const randomNumber46 = Math.floor(Math.random() * 10) + 1;
+
+        function guessNumber46() {
+            const userGuess = parseInt(document.getElementById("input46").value);
+            const message = document.getElementById("message46");
+
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 10) {
+                message.style.color = "red";
+                message.innerText = "Please enter a number between 1 and 10.";
+                return;
+            }
+
+            if (userGuess === randomNumber46) {
+                message.style.color = "green";
+                message.innerText = "Congratulations! You guessed the correct number!";
+            } else if (userGuess < randomNumber46) {
+                message.style.color = "blue";
+                message.innerText = "Too low! Try again.";
+            } else {
+                message.style.color = "blue";
+                message.innerText = "Too high! Try again.";
+            }
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-47 -->
+    <h4>47.Handle multiple buttons using the same JavaScript functio</h4>
+    <div class="container47">
+        <h2>Multiple Buttons Example</h2>
+
+        <button onclick="buttonClick47(this)">Button 1</button>
+        <button onclick="buttonClick47(this)">Button 2</button>
+        <button onclick="buttonClick47(this)">Button 3</button>
+
+        <p id="output47">Click any button above.</p>
+    </div>
+
+    <script>
+        function buttonClick47(button) {
+            let output47 = document.getElementById("output47");
+            output47.innerText = button.innerText + " was clicked!";
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-48 -->
+    <h4>48.Disable form submission if validation fails.</h4>
+    <form id="form48" onsubmit="return validateForm48()">
+        <label for="name48">Name:</label><br>
+        <input type="text" id="name48" placeholder="Enter your name"><br>
+        <small id="nameError48" style="color:red;"></small><br>
+
+        <label for="email48">Email:</label><br>
+        <input type="text" id="email48" placeholder="Enter your email"><br>
+        <small id="emailError48" style="color:red;"></small><br><br>
+
+        <button id="btn48" type="submit">Submit</button>
+    </form>
+
+    <script>
+        function validateForm48() {
+            let valid = true;
+
+            const nameField = document.getElementById("name48");
+            const emailField = document.getElementById("email48");
+            const nameError = document.getElementById("nameError48");
+            const emailError = document.getElementById("emailError48");
+
+            // Clear previous errors
+            nameError.innerText = "";
+            emailError.innerText = "";
+
+            // Validate name
+            if (nameField.value.trim() === "") {
+                nameError.innerText = "Name is required.";
+                valid = false;
+            }
+
+            // Validate email
+            const emailPattern = /^\S+@\S+\.\S+$/;
+            if (emailField.value.trim() === "") {
+                emailError.innerText = "Email is required.";
+                valid = false;
+            } else if (!emailPattern.test(emailField.value)) {
+                emailError.innerText = "Enter a valid email.";
+                valid = false;
+            }
+
+            return valid; // form submission disabled if false
+        }
+    </script>
+
+
+
+
+    <hr>
+    <!-- task-49 -->
+    <h4>49.Create a search feature for a list of products.</h4>
+    <div class="container49">
+        <h2>Product Search</h2>
+
+        <input type="text" id="search49" placeholder="Search products..." onkeyup="searchProducts49()">
+
+        <ul id="productList49">
+            <li>Apple iPhone</li>
+            <li>Samsung Galaxy</li>
+            <li>OnePlus Nord</li>
+            <li>Google Pixel</li>
+            <li>Huawei P30</li>
+            <li>Sony Xperia</li>
+        </ul>
+    </div>
+
+    <script>
+        function searchProducts49() {
+            let input49 = document.getElementById("search49").value.toLowerCase();
+            let list49 = document.getElementById("productList49");
+            let items49 = list49.getElementsByTagName("li");
+
+            for (let i = 0; i < items49.length; i++) {
+                let product = items49[i].innerText.toLowerCase();
+                if (product.includes(input49)) {
+                    items49[i].style.display = "";
+                } else {
+                    items49[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+
+    <hr>
+    <!-- task-50 -->
+    <h4>50.Build a simple landing page using HTML, CSS, and JavaScript.</h4>
+    <!-- Landing Page - Task 50 -->
+
+    <!-- Hero Section -->
+    <div id="hero50" style="text-align:center; padding:100px; background-color: lightblue;">
+        <h1>Welcome to My Landing Page</h1>
+        <p>Discover amazing content and features!</p>
+        <button id="btn50" onclick="scrollToSection50()" style="padding:10px 20px; font-size:16px; cursor:pointer;">
+            Learn More
+        </button>
+    </div>
+
+    <!-- Content Section -->
+    <div id="section50" style="padding:50px; background-color: #f0f0f0; display:none;">
+        <h2>About Us</h2>
+        <p>
+            This is a simple landing page created using HTML, CSS, and JavaScript.
+            You can add more sections, images, and interactive elements as needed.
+        </p>
+        <button onclick="showAlert50()" style="padding:8px 16px; cursor:pointer;">Click Me</button>
+    </div>
+
+    <script>
+        // Scroll and show section when "Learn More" is clicked
+        function scrollToSection50() {
+            const section = document.getElementById("section50");
+            section.style.display = "block";
+            section.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Simple JS interaction
+        function showAlert50() {
+            alert("Welcome to our landing page!");
+        }
+    </script>
+
+
+    <hr>
+    <!-- task- -->
+    <h4></h4>

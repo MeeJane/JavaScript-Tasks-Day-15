@@ -1,0 +1,76 @@
+ /* task-1 */
+ 
+ .header1 {
+        color: #2c3e50;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .title1 {
+        font-size: 18px;
+        text-align: center;
+        margin: 10px 20px;
+    }
+
+    .image1 {
+        display: block;
+        margin: 20px auto;
+        width: 300px;
+        border-radius: 10px;
+    }
+
+    /* t-5 */
+    .text5-red {
+        color: red;
+    }
+
+    .text5-blue {
+        color: blue;
+    }
+
+    .text5-green {
+        color: green;
+    }
+
+
+.login-box7 {
+    background-color: #ffffff;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-box7 h2 {
+    margin-bottom: 20px;
+}
+
+.login-box7 input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login-box7 button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-box7 button:hover {
+    background-color: #0056b3;
+}
+
+#result7 {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+    
